@@ -4,26 +4,13 @@ const cors = require("cors");
 const { Server } = require("socket.io");
 const { Hand } = require("pokersolver");
 
-const CLIENT_URL = process.env.CLIENT_URL || "http://localhost:5173";
-
 const app = express();
 app.use(cors());
 
 const server = http.createServer(app);
-
-console.log("CORS origin:", process.env.CLIENT_URL);
-
 const io = new Server(server, {
   cors: {
-    origin: (origin, callback) => {
-      console.log("Connection attempt from origin:", origin);
-      if (!origin || origin === CLIENT_URL) {
-        callback(null, true);
-      } else {
-        console.log("Rejected origin:", origin);
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
+    origin: "*",
   },
 });
 
