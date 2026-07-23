@@ -10,9 +10,20 @@ const app = express();
 app.use(cors());
 
 const server = http.createServer(app);
+
+console.log("CORS origin:", process.env.CLIENT_URL);
+
 const io = new Server(server, {
   cors: {
-    origin: CLIENT_URL,
+    origin: (origin, callback) => {
+      console.log("Connection attempt from origin:", origin);
+      if (!origin || origin === CLIENT_URL) {
+        callback(null, true);
+      } else {
+        console.log("Rejected origin:", origin);
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
   },
 });
 
